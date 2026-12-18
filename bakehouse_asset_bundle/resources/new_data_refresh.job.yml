@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    new_data_refresh:
+      name: new_data_refresh
+      tasks:
+        - task_key: notebook_task
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/new_data_refresh/franchise_analytics.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+      parameters:
+        - name: catalog
+          default: bakehouse_dev
+        - name: schema
+          default: rnd
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+      max_concurrent_runs: 4
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      tags:
+        "dev": "sangeeta2025_gadi"
+      timeout_seconds: 0
+      trigger:
+        pause_status: PAUSED
+        periodic:
+          interval: 1
+          unit: DAYS
+      webhook_notifications: {}
